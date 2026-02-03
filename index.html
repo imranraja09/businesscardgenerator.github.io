@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Card Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💼 Business Card Generator</h1>
+            <p>Create and download your professional business card</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2>Card Details</h2>
+                <form id="cardForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required value="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Job Title *</label>
+                        <input type="text" id="title" placeholder="Creative Designer" required value="Creative Designer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" placeholder="Your Company" required value="Tech Solutions Inc">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="john@example.com" required value="john@techsolutions.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567" required value="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Website</label>
+                        <input type="url" id="website" placeholder="www.example.com" value="www.techsolutions.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="123 Business St, City" value="123 Tech Street, San Francisco">
+                    </div>
+
+                    <h3>Customization</h3>
+
+                    <div class="form-group">
+                        <label for="bgColor">Background Color</label>
+                        <input type="color" id="bgColor" value="#1e3a8a">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textColor">Text Color</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accentColor">Accent Color</label>
+                        <input type="color" id="accentColor" value="#3b82f6">
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="updateCard()">Update Preview</button>
+                        <button type="button" class="btn btn-success" onclick="downloadCard()">📥 Download Card</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2>Card Preview</h2>
+                <div class="preview-wrapper">
+                    <div id="businessCard" class="business-card">
+                        <div class="card-left">
+                            <div class="accent-bar"></div>
+                        </div>
+                        <div class="card-right">
+                            <h3 id="cardName" class="card-name">John Doe</h3>
+                            <p id="cardTitle" class="card-title">Creative Designer</p>
+                            <p id="cardCompany" class="card-company">Tech Solutions Inc</p>
+                            
+                            <div class="card-divider"></div>
+                            
+                            <div class="card-contact">
+                                <p><span class="label">📧</span> <span id="cardEmail">john@techsolutions.com</span></p>
+                                <p><span class="label">📱</span> <span id="cardPhone">+1 (555) 123-4567</span></p>
+                                <p><span class="label">🌐</span> <span id="cardWebsite">www.techsolutions.com</span></p>
+                                <p><span class="label">📍</span> <span id="cardAddress">123 Tech Street, San Francisco</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-templates">
+                    <h3>Quick Templates</h3>
+                    <button class="template-btn" onclick="applyTemplate('corporate')">Corporate</button>
+                    <button class="template-btn" onclick="applyTemplate('modern')">Modern</button>
+                    <button class="template-btn" onclick="applyTemplate('creative')">Creative</button>
+                    <button class="template-btn" onclick="applyTemplate('minimal')">Minimal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
